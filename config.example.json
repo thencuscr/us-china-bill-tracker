@@ -1,0 +1,7 @@
+{
+  "congress_api_key": "YOUR_CONGRESS_GOV_KEY",
+  "anthropic_api_key": "",
+  "model": "claude-opus-5-5",
+  "spreadsheet": "US-China Bills.xlsx",
+  "review_port": 8765
+}
