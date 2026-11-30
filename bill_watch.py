@@ -601,6 +601,31 @@ def cmd_refresh_tags(args):
     log(f"Tags checked for {checked} bills; {len(writes)} need updating (data/export/tag_updates.json)")
 
 
+def cmd_sync_seen(args):
+    """Cloud runs start from a fresh copy of the repository, so they can't
+    remember what earlier runs posted. Before `export`, the task saves the
+    team page's recent bills (ArtifactData query with out_dir) and this marks
+    them as posted, so they aren't screened again, and so bills posted
+    without text get their summary filled in once it's published."""
+    seen = load_json(EXPORT_SEEN_PATH, {})
+    n = 0
+    for f in sorted(Path(args.docs_dir).rglob("*.json")):
+        raw = json.loads(f.read_text())
+        doc = raw.get("data", raw)
+        key = raw.get("id") or doc.get("key") or f.stem
+        if key.count("-") != 2:
+            continue
+        entry = seen.setdefault(key, {"first_seen": doc.get("flagged_on") or dt.date.today().isoformat()})
+        entry["status"] = "posted"
+        if doc.get("has_text") is False and doc.get("summary") == NO_TEXT_SUMMARY:
+            entry["posted_without_text"] = True
+        else:
+            entry.pop("posted_without_text", None)
+        n += 1
+    save_json(EXPORT_SEEN_PATH, seen)
+    print(f"Marked {n} bills already on the team page as posted")
+
+
 def cmd_mark_posted(args):
     """Record which bills went onto the team page, so ones posted before
     their text existed get their summary filled in on a later run."""
@@ -803,6 +828,9 @@ def main():
     t.add_argument("docs_dir", help="folder of documents saved by an ArtifactData query (out_dir)")
     t.add_argument("--versions", help='JSON file mapping each bill key to its database version, e.g. {"119-HR-10981": 5}')
     t.set_defaults(func=cmd_refresh_tags)
+    s = sub.add_parser("sync-seen", help="mark bills already on the team page as posted (cloud runs, before export)")
+    s.add_argument("docs_dir", help="folder of documents saved by an ArtifactData query (out_dir)")
+    s.set_defaults(func=cmd_sync_seen)
     m = sub.add_parser("mark-posted", help="record bills added to the team page")
     m.add_argument("keys", nargs="*", default=[], help="keys of bills just posted")
     m.add_argument("--filled", nargs="*", default=[], help="keys whose missing summary was just filled in")
