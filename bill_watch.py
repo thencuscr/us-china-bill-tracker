@@ -212,7 +212,14 @@ class Congress:
         url = fmts.get("Formatted Text") or fmts.get("Formatted XML")
         if not url:
             return None
-        r = self.s.get(url, timeout=60)
+        for attempt in range(3):
+            try:
+                r = self.s.get(url, timeout=90)
+                break
+            except (requests.Timeout, requests.ConnectionError):
+                if attempt == 2:
+                    raise
+                time.sleep(10 * (attempt + 1))
         if r.status_code != 200:
             return None
         txt = re.sub(r"<[^>]+>", " ", r.text)
