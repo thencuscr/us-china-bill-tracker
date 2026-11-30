@@ -148,7 +148,14 @@ class Congress:
     def get(self, url, **params):
         params.update(api_key=self.key, format="json")
         for attempt in range(5):
-            r = self.s.get(url, params=params, timeout=60)
+            try:
+                r = self.s.get(url, params=params, timeout=90)
+            except (requests.Timeout, requests.ConnectionError):
+                # Congress.gov is sometimes slow, especially from cloud servers.
+                if attempt == 4:
+                    raise
+                time.sleep(10 * (attempt + 1))
+                continue
             if r.status_code == 429 or r.status_code >= 500:
                 time.sleep(5 * (attempt + 1))
                 continue
