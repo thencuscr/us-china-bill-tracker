@@ -1,36 +1,41 @@
-# US-China Bill Watch
+# U.S.-China Bill Watch
 
-Every Monday this program checks Congress.gov for bills introduced from the previous Tuesday through Monday, reads each bill's text, and flags anything relevant to U.S.-China relations. It's set to cast a wide net (AI, chips, critical minerals, fentanyl, trade, Taiwan, foreign adversaries, and so on). A review page then opens in your browser so you can approve or deny each bill. Approved bills go into `US-China Bills.xlsx`.
+> **Taking this over? Start with [HANDOFF.md](HANDOFF.md).** It's a plain-English guide; no coding needed.
 
-## Team page (current setup)
+Twice a week, this program finds the bills introduced in Congress over the past week (Tuesday through Monday) and checks them for relevance to U.S.-China relations. It casts a wide net: trade, export controls, AI, chips, critical minerals, fentanyl, Taiwan, foreign adversaries, and more. Every bill is posted to a shared team page (a claude.ai artifact), with the relevant ones flagged. Teammates approve or deny the flagged bills there and download the approved ones as a spreadsheet.
 
-- **Team page:** https://claude.ai/artifact/9SkspfwwQaT8ZzUfLGVZmS. Teammates approve or deny flagged bills there and download approved bills as a spreadsheet. Share it from the page's Share menu.
-- **Checks:** two scheduled Claude tasks, "U.S.-China Bill Watch (Monday 12pm ET)" and "(Tuesday 10am ET)", run `bill_watch.py export`, screen the bills, post every bill to the page (flagging the relevant ones), and refresh Congress.gov policy area and subject tags on approved bills (`bill_watch.py refresh-tags`). They run from the Claude desktop app on the Mac's local time (set for Central time); if the app is closed, a task runs when the app next opens. No Anthropic API key is needed.
-- The older local review page (`bill_watch.py run` / `review`) and `setup_schedule.sh` still work but are no longer scheduled.
+## How it works
 
-## Local version (older)
+- **Checks:** Monday at 12pm Eastern and Tuesday at 10am Eastern. Both checks cover the same Tuesday-to-Monday week. The Tuesday check picks up bills that weren't in Congress.gov's data yet on Monday.
+- **Each check, Claude:**
+  1. runs `python bill_watch.py export`, which pulls the week's bills, their text, sponsors and Congress.gov tags;
+  2. reads the bills and flags the relevant ones;
+  3. posts every bill to the team page's shared list;
+  4. fills in summaries for bills whose text has since been published;
+  5. refreshes Congress.gov's policy area and subject tags on approved bills (`python bill_watch.py refresh-tags`).
+- **Summaries** are each bill's official purpose line, for example "To encourage, enhance, and integrate Green Alert plans throughout the United States, and for other purposes." If the text isn't published yet, the summary reads "Bill text not yet available." It is filled in later.
+- **Tags** come from Congress.gov. A bill's policy area usually appears within days. Legislative subjects can take weeks or months.
 
-### One-time setup
+## Files
 
-1. Open `config.json` and paste an Anthropic API key into `anthropic_api_key`. You can create one at console.anthropic.com. With a key, Claude reads each bill and writes the one-sentence summary. Without one, the program falls back to keyword matching, which is less accurate and uses the bill title as the summary.
-2. Run the setup script once. It installs what's needed and schedules the check for every Monday at 12:00 PM:
+| File | What it is |
+| --- | --- |
+| `bill_watch.py` | The program. `export`, `mark-posted` and `refresh-tags` are the commands the checks use. |
+| `team_page.html` | The team page, published as a claude.ai artifact. |
+| `check_against_newsletter.py` | Checks the tracker against bills linked in NCUSCR's "China & the Hill" newsletter. |
+| `requirements.txt` | Python packages: `pip install -r requirements.txt` |
+| `config.json` | Settings, including the Congress.gov API key. |
+| `config.example.json` | Settings template without a key. |
+| `export_seen.json` | Bills posted before the move to the cloud. Cloud checks also read the team page itself to avoid reposting. |
+| `HANDOFF.md` | Plain-English handoff guide for a new owner. |
+| `SETUP_FOR_CLAUDE.md` | Setup steps for Claude to follow when someone takes over. |
+| `CLOUD_CHECK.md` | The exact instructions each scheduled cloud check follows. |
+| `review.html` | An older local review page (`bill_watch.py run`). Not used by the checks. |
 
-   ```
-   ./setup_schedule.sh
-   ```
+## Congress.gov API key
 
-## Using it
+The program needs a free Congress.gov API key. The team's key is in `config.json`, so the checks work as soon as they copy this repository. **Keep this repository private**, because anyone who can see it can use the key.
 
-- **Monday:** you get a notification, and the review page opens. Click **Approve** or **Deny** on each bill. You can edit the summary before you approve. Click **Finish** when you're done.
-- **Reopen the review later:** `.venv/bin/python bill_watch.py review`
-- **Run it now by hand:** `.venv/bin/python bill_watch.py run`
-- **Check accuracy against China & the Hill:** `.venv/bin/python check_against_newsletter.py` screens every bill linked in the last 12 newsletter issues and lists any the tracker would miss.
-- **Check a specific range:** `.venv/bin/python bill_watch.py run --start 2026-11-03 --end 2026-11-16`
+If the key ever leaks or stops working, get a new free key at api.congress.gov and replace the one in `config.json`. You can also set a `CONGRESS_API_KEY` environment variable, which overrides the file.
 
-## Good to know
-
-- Congress.gov often publishes a bill's full text a few days after it's introduced. When the text isn't out yet, the bill is judged on its title and details. If it looks irrelevant, it's checked again in later weeks once the text is posted (for up to three weeks).
-- Bills introduced late on Monday may not appear in the API until Tuesday. They're picked up the following week.
-- Each bill is screened only once. Your approve/deny decisions are kept in `data/`.
-- Close the spreadsheet in Excel before you approve bills. Excel locks the file while it's open.
-- To stop the Monday schedule: `launchctl unload ~/Library/LaunchAgents/org.uschina.billwatch.plist`
+No Anthropic API key is needed. Claude does the reading during the scheduled checks.

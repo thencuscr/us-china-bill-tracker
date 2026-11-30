@@ -10,18 +10,16 @@ Set aside about **45 minutes**. Most of that is waiting while Claude works.
 
 1. [What the Bill Watch is](#1-what-the-bill-watch-is)
 2. [How it works](#2-how-it-works)
-3. [Checklist for the person leaving](#3-checklist-for-the-person-leaving)
-4. [What you need before you start](#4-what-you-need-before-you-start)
-5. [Part 1: Allow Congress.gov in your Claude settings](#part-1-allow-congressgov-in-your-claude-settings)
-6. [Part 2: Ask Claude to set everything up](#part-2-ask-claude-to-set-everything-up)
-7. [Part 3: Check that it worked](#part-3-check-that-it-worked)
-8. [Part 4: Share the new page with your team](#part-4-share-the-new-page-with-your-team)
-9. [Part 5: Switch off the old version](#part-5-switch-off-the-old-version)
-10. [Using the Bill Watch each week](#using-the-bill-watch-each-week)
-11. [Making changes](#making-changes)
-12. [FAQ](#faq)
-13. [Problems and what to do](#problems-and-what-to-do)
-14. [Reference: links and files](#reference-links-and-files)
+3. [What you need before you start](#3-what-you-need-before-you-start)
+4. [Part 1: Allow Congress.gov in your Claude settings](#part-1-allow-congressgov-in-your-claude-settings)
+5. [Part 2: Ask Claude to set everything up](#part-2-ask-claude-to-set-everything-up)
+6. [Part 3: Check that it worked](#part-3-check-that-it-worked)
+7. [Part 4: Share the new page with your team](#part-4-share-the-new-page-with-your-team)
+8. [Using the Bill Watch each week](#using-the-bill-watch-each-week)
+9. [Making changes](#making-changes)
+10. [FAQ](#faq)
+11. [Problems and what to do](#problems-and-what-to-do)
+12. [Reference: links and files](#reference-links-and-files)
 
 ---
 
@@ -52,22 +50,10 @@ There are three pieces. You'll only ever touch the first one day to day.
 
 ---
 
-## 3. Checklist for the person leaving
-
-*If you're the person handing this off, do these before your last day. If you're taking over, make sure they're done.*
-
-- [ ] **Share the current team page with your successor.** Open the team page, click **Share**, add their name, and give access that lets them use the page, not just view it. Without this, the existing bills and approvals can't be copied over.
-- [ ] **Stay available until Part 3 is done**, in case there are questions.
-- [ ] **After your successor finishes Part 3, pause your own two routines** (see [Part 5](#part-5-switch-off-the-old-version)).
-- [ ] *(Optional)* **Give your successor access to the GitHub account `thencuscr`**, so they can change files later. The checks work without this.
-- [ ] *(Optional)* **Ask your company's Claude admin** whether your artifacts and routines can be transferred to your successor's account. If they can, your successor can skip Parts 2 and 4, and the page keeps its link.
-
----
-
-## 4. What you need before you start
+## 3. What you need before you start
 
 - **A company Claude account** at claude.ai that includes **Claude Code**. In claude.ai, look for **Code** in the left sidebar. If you don't see it, ask your Claude admin.
-- **Access to the current team page.** The person leaving shares it with you (see the checklist above).
+- **Access to the current team page.** Its current owner shares it with you. This lets Claude copy over the existing bills and approvals. If you can't open https://claude.ai/artifact/9SkspfwwQaT8ZzUfLGVZmS, ask them to share it with you.
 - **About 45 minutes.**
 
 You do **not** need a GitHub account, a Congress.gov account, or anything installed on your computer.
@@ -117,7 +103,7 @@ Claude's cloud only visits websites it's allowed to. The Bill Watch needs Congre
 4. Claude now works through the setup. It takes **20 to 40 minutes** in total, including a test run. While it works:
    - **If Claude asks for permission** to publish a page, write to the page's database, or create scheduled tasks, click **Allow** or **Yes**. Those are exactly the steps it needs.
    - **If Claude says Congress.gov is blocked,** go back to Part 1, then start a new session and paste the message again.
-   - **If Claude says it can't read the old page,** the old page hasn't been shared with you yet. Ask the person leaving to share it (see the checklist), then tell Claude "It's shared now, please try again."
+   - **If Claude says it can't read the old page,** it hasn't been shared with you yet. Ask its current owner to share it with you, then tell Claude "It's shared now, please try again." If the owner's account has already closed, tell Claude to continue without it. Earlier approvals won't carry over, but everything else works.
    - You can leave the tab open and come back later.
 5. At the end, Claude gives you:
    - **Your new team page link.** Save it somewhere safe, for example as a bookmark.
@@ -154,19 +140,7 @@ Claude's cloud only visits websites it's allowed to. The Bill Watch needs Congre
 4. Choose access that lets them **use** the page. If they can only **view** it, their Approve and Deny clicks won't save.
 5. Send your team the new link and ask them to **bookmark it and stop using the old one.**
 
-✅ **Done when:** a teammate opens the new link and can see the bills.
-
----
-
-## Part 5: Switch off the old version
-
-Once your new version works, the person leaving should do this. Until they do, both versions run, which is harmless but wasteful.
-
-1. Go to **claude.ai/code/routines**, signed in as the person leaving.
-2. Open **U.S.-China Bill Watch (Monday 12pm ET)** and turn it **off** (pause or disable it).
-3. Do the same for **U.S.-China Bill Watch (Tuesday 10am ET)**.
-
-✅ **Done when:** only your routines are turned on. 🎉 **The handoff is complete.**
+✅ **Done when:** a teammate opens the new link and can see the bills. 🎉 **You're all set.** The previous owner will switch off their old copy; you don't need to do anything about it.
 
 ---
 
@@ -249,7 +223,7 @@ It's a free password-like code that lets the program read Congress.gov's data. I
 Yes. Ask Claude to set up a second copy with different screening instructions and a new team page.
 
 **What if I leave too?**
-Hand it off the same way: share this guide with your successor and work through the [checklist](#3-checklist-for-the-person-leaving).
+Send this guide to your successor. Before your last day, share your team page with them so the bills and approvals can be copied over. Once their copy works, pause your own routines at claude.ai/code/routines.
 
 ---
 
@@ -267,7 +241,7 @@ Hand it off the same way: share this guide with your successor and work through 
 | The team page says **"Sign in to claude.ai to see the shared list."** | You're not signed in, or the page wasn't shared with you. | Sign in to claude.ai with your company account. If it still shows, ask the page owner to share it with you. |
 | A teammate clicks **Approve** and it doesn't stick, or says it didn't save. | They have view-only access. | Open the page, click **Share**, and change their access to let them use the page. |
 | The **Download** buttons are missing on the Approved tab. | The page was opened somewhere downloads aren't allowed. | Open the page directly at its claude.ai link in your browser. |
-| **The old page stopped working** or says it doesn't exist. | The previous owner's account was closed. This is expected after the handoff. | Use your new page link. If you never finished Parts 1 to 4, do them now. Earlier approvals may not be recoverable, but the next check fills the page from that week onward. |
+| **The old page stopped working** or says it doesn't exist. | The previous owner's account was closed. This is expected after the handoff. | Use your new page link. If you haven't finished Parts 1 to 4 yet, do them now. Earlier approvals may not be recoverable, but the next check fills the page from that week onward. |
 | **Bills appear twice**, or old bills reappear. | Unexpected. | Tell Claude in a new session: "Bills are duplicated on my Bill Watch page [link]. Please investigate." Include a bill number as an example. |
 | **A routine is missing** from claude.ai/code/routines. | It was deleted, or it was created on another account. | Start a new session and ask: "Please recreate my U.S.-China Bill Watch routines following https://raw.githubusercontent.com/thencuscr/us-china-bill-tracker/main/SETUP_FOR_CLAUDE.md. Skip Steps 2 and 3. My team page is [your link]." |
 | During setup, Claude **asks you to approve** something. | Claude asks before publishing pages, writing to the database, or creating routines. | Approve it if it matches what Claude said it was doing. If unsure, ask Claude "What does this do?" before approving. |

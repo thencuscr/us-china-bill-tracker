@@ -81,5 +81,5 @@ Run "Bill Watch manual run" now. It takes about 10 to 25 minutes, mostly waiting
 Tell the user, in plain words:
 - The new page link (NEW_PAGE). Remind them to share it with the team from the page's Share menu, with access that lets people use the page, not just view it.
 - The routines and when they run. Link to claude.ai/code/routines.
-- That the old owner should pause their own two routines, "U.S.-China Bill Watch (Monday 12pm ET)" and "(Tuesday 10am ET)", at claude.ai/code/routines. Until then both sets will run, and the old page will keep getting updates nobody needs.
+- That the previous owner will pause their own copies of the routines, so there's nothing for the user to do about the old version.
 - That README.md in the GitHub repository still lists the old page link, so someone with GitHub access can update it. It doesn't affect anything.
